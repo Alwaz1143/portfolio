@@ -17,15 +17,14 @@ export function FeaturedProjects() {
             <p className="eyebrow mb-4">Selected work / 01</p>
             <h2 className="section-heading">Featured projects</h2>
           </div>
-          <p className="max-w-sm text-sm leading-6 text-muted">A selection of work will live here. Add project details in the local portfolio data.</p>
+          <p className="max-w-sm text-sm leading-6 text-muted">Selected products built with care for their users, systems, and security.</p>
         </Reveal>
         {featured.length > 0 ? (
           <div className="grid gap-5 md:grid-cols-2">
             {featured.map((project, index) => (
               <a className={`group ${index === 0 ? "md:col-span-2" : ""}`} href={`/projects/${project.slug}`} key={project.slug}>
                 <div className="relative aspect-[1.75] overflow-hidden rounded-[var(--radius-lg)] border border-border bg-surface">
-                  {project.image ? <Image alt={`${project.title} screenshot`} className="object-cover" fill sizes="(max-width: 768px) 100vw, 1180px" src={project.image} unoptimized /> : <div className="size-full" />}
-                  <span className="absolute bottom-5 left-5 font-mono text-xs uppercase tracking-widest text-subtle">Project image</span>
+                  {project.image && <Image alt={`${project.title} screenshot`} className="object-cover transition-transform duration-700 group-hover:scale-[1.02]" fill sizes="(max-width: 768px) 100vw, 1180px" src={project.image} />}
                 </div>
                 <div className="mt-4 flex items-start justify-between gap-4">
                   <div><h3 className="text-lg font-medium tracking-tight">{project.title}</h3><p className="mt-1 text-sm text-muted">{project.summary}</p></div>

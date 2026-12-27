@@ -5,8 +5,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://alwaz.tech"),
-  title: "Alwaz — Developer Portfolio",
-  description: "Portfolio of Alwaz, building digital experiences that matter.",
+  title: "Saiyed Alwaz Hussain — Developer Portfolio",
+  description: "Developer portfolio of Saiyed Alwaz Hussain.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
