@@ -54,6 +54,42 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+.snowfall {
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.snowflake {
+  position: absolute;
+  top: var(--snow-top);
+  left: var(--snow-left);
+  width: var(--snow-size);
+  height: var(--snow-size);
+  border-radius: 999px;
+  background: radial-gradient(circle at 35% 35%, rgb(255 255 255 / var(--snow-opacity)), rgb(191 219 254 / var(--snow-secondary-opacity)) 72%, transparent 100%);
+  box-shadow: 0 0 var(--snow-glow) rgb(191 219 254 / 28%);
+  filter: blur(var(--snow-blur));
+  mix-blend-mode: screen;
+  animation: snowfall-drift var(--snow-duration) linear var(--snow-delay) infinite;
+}
+
+@keyframes snowfall-drift {
+  0% {
+    transform: translate3d(var(--snow-cursor-x), calc(-1rem + var(--snow-cursor-y)), 0) rotate(0deg);
+  }
+
+  50% {
+    transform: translate3d(calc(var(--snow-drift) + var(--snow-cursor-x)), calc(50vh + var(--snow-cursor-y)), 0) rotate(180deg);
+  }
+
+  100% {
+    transform: translate3d(var(--snow-cursor-x), calc(100vh + 1rem + var(--snow-cursor-y)), 0) rotate(360deg);
+  }
+}
+
 ::selection {
   background: rgb(37 99 235 / 35%);
   color: var(--foreground);
@@ -112,5 +148,9 @@ a {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  .snowfall {
+    display: none;
   }
 }
